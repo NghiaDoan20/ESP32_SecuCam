@@ -35,9 +35,57 @@ static esp_err_t adder_get_handler(httpd_req_t *req)
     // /* Respond with the accumulated value */
     // snprintf(outbuf, sizeof(outbuf),"%d", *((int *)req->sess_ctx));
     // httpd_resp_send(req, outbuf, HTTPD_RESP_USE_STRLEN);
-    const char* html_content = "<!DOCTYPE html><html><head><title>ESP32 Web Server</title></head><body><h1>Hello from ESP32!</h1></body></html>";
+    const char index_html[] = R"rawliteral(
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESP32-CAM</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; text-align:center; padding:20px; }
+    h1 { margin-bottom:20px; }
+    .viewer { background:#000; border-radius:6px; display:inline-block; max-width:100%; }
+    .viewer img { display:block; width:100%; height:auto; }
+    .controls { margin-top:15px; }
+    button { margin:5px; padding:8px 14px; font-size:14px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>ESP32-CAM Webserver</h1>
+  <div class="viewer"><img id="stream" alt="Camera Stream" /></div>
+  <div class="controls">
+    <button onclick="startStream()">Start Stream</button>
+    <button onclick="stopStream()">Stop Stream</button>
+    <button onclick="takeSnapshot()">Take Snapshot</button>
+  </div>
+  <div style="margin-top:20px">
+    <img id="snapshot" alt="Snapshot" style="max-width:100%; display:none; border:1px solid #ccc; border-radius:4px;"/>
+  </div>
+  <script>
+    const stream = document.getElementById('stream');
+    const snapshot = document.getElementById('snapshot');
+    const STREAM_URL = '/stream';
+    const CAPTURE_URL = '/capture';
+    function startStream(){ stream.src = STREAM_URL; }
+    function stopStream(){ stream.src = ''; }
+    async function takeSnapshot(){
+      try{
+        const resp = await fetch(CAPTURE_URL + '?t=' + Date.now());
+        if(!resp.ok) throw new Error('HTTP ' + resp.status);
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        snapshot.src = url;
+        snapshot.style.display = 'block';
+      }catch(err){ alert('Snapshot failed: ' + err.message); }
+    }
+  </script>
+</body>
+</html>
+)rawliteral";
+
     httpd_resp_set_type(req, "text/html");
-    httpd_resp_send(req, html_content, HTTPD_RESP_USE_STRLEN);
+    httpd_resp_send(req, index_html, HTTPD_RESP_USE_STRLEN);
     return ESP_OK;
 
 }
