@@ -11,5 +11,6 @@
         -   SysReq1: The local webside provide authentication mechanism (user name and  password)
         -   SysReq2: Provide mechanism to connect to Esp-cam and get frame from it.
                 SwReq_1  Use HTTP/1.1 + MJPEG streaming (persistent socket, multipart/x-mixed-replace) for the communication between webrowser and server
+        -   SysReq3: Webserver frontend has streaming interface.
     
 

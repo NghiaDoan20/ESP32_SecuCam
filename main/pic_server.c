@@ -11,6 +11,7 @@
 #include "img_converters.h"
 #include "sdkconfig.h"
 #include "esp_log.h"
+#include "app_CameraHdl.h"
 
 static httpd_handle_t pic_httpd = NULL;
 
@@ -33,8 +34,9 @@ static esp_err_t pic_get_handler(httpd_req_t *req)
 #endif
     httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
 
-    esp_camera_fb_return(esp_camera_fb_get());
-    frame = esp_camera_fb_get();
+    // esp_camera_fb_return(esp_camera_fb_get());
+    // frame = esp_camera_fb_get();
+    frame = capture_pic();
 
     if (frame) {
 #if CONFIG_IMAGE_JPEG_FORMAT

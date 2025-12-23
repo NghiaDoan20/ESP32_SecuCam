@@ -1,0 +1,36 @@
+#include "esp_camera.h"
+#define TEST_ESP_OK(ret) assert(ret == ESP_OK)
+#define TEST_ASSERT_NOT_NULL(ret) assert(ret != NULL)
+
+#define CAMERA_PIN_PWDN 32
+#define CAMERA_PIN_RESET -1 //software reset will be performed
+#define CAMERA_PIN_XCLK 0
+#define CAMERA_PIN_SIOD 26
+#define CAMERA_PIN_SIOC 27
+
+#define CAMERA_PIN_D7 35
+#define CAMERA_PIN_D6 34
+#define CAMERA_PIN_D5 39
+#define CAMERA_PIN_D4 36
+#define CAMERA_PIN_D3 21
+#define CAMERA_PIN_D2 19
+#define CAMERA_PIN_D1 18
+#define CAMERA_PIN_D0 5
+#define CAMERA_PIN_VSYNC 25
+#define CAMERA_PIN_HREF 23
+#define CAMERA_PIN_PCLK 22
+
+/**
+ * @brief Capture a picture from sessor.
+ * @param pic: pointer to frame buffer
+ * @return true: executed successfully | false: failure
+ */
+// esp_err_t capture_pic (camera_fb_t* pic);
+camera_fb_t* capture_pic ();
+
+/**
+ * @brief initialization of camera
+ * @param 
+ * @return 
+ */
+esp_err_t init_camera(uint32_t xclk_freq_hz, pixformat_t pixel_format, framesize_t frame_size, uint8_t fb_count);
