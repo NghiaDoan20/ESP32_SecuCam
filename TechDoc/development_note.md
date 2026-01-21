@@ -14,4 +14,4 @@
     BUG: WIFI_ENABLE_WPA3_SAE is disable although the configuration has been enable. This configure consequences cannot connect to WPA3 access point ✅
     SOLUTION: Change connected router to L3.
     BUG: Webserver does not show any pictures
-    BUG: ESP-32 resets sporadically because Brownout detector was triggered
+    BUG: ESP-32 resets sporadically because Brownout detector was triggered (fixed) ✅
